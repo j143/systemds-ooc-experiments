@@ -1,0 +1,10 @@
+# Reads X, computes t(X) %*% X, and writes the result.
+# This tests the OOC tsmm operator.
+
+#X = read($1, format="binary")
+X = read("data/X_unary.bin")
+R = t(X) %*% X
+
+#write(R, $2, format="binary")
+print("TSMM test complete.")
+write(R, "R_ooc_tsmm.bin", format="binary")

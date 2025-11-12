@@ -1,0 +1,12 @@
+# scripts/test_matrix_vector.dml
+# $1 = output path
+
+X = read("data/X_mv.bin")
+y = read("data/y_mv.bin")
+
+# This will trigger the OOC ba+* (M %*% V)
+# and will NOT be rewritten by the compiler.
+R = X %*% y
+R = sum(R!=0)
+write(R, "R_mv_ooc.bin", format="binary")
+print("Matrix-Vector test complete.")

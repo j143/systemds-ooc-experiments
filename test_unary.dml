@@ -1,0 +1,6 @@
+# Tests the simple unary pipeline
+X = read("data/X_unary.bin")
+# This pipeline (read -> t -> + -> ceil) is faster with -ooc
+X = ceil(X)
+res = sum(X) # Aggregate to get a result
+print("Unary Result: " + res)
