@@ -1,0 +1,10 @@
+X = read("data/X_mv.bin")
+y = read("data/y_mv.bin")
+
+XtX = t(X) %*% X; # 500 x 500
+Xty = t(X) %*% y; # 500 x 1
+
+R = solve(XtX, Xty)
+
+print(sum(R!=0))
+write(R, "R_mv_ooc.bin", format="binary")

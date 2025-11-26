@@ -1,0 +1,9 @@
+# scripts/gen_data_mv.dml
+# X = 100,000 x 1,000 (800MB)
+# y = 1,000 x 1 (8KB)
+
+X = rand(rows=50000, cols=500, sparsity=1.0, seed=7)
+y = rand(rows=50000, cols=1, sparsity=1.0, seed=3)
+
+write(X, "data/X_mv.bin", format="binary")
+write(y, "data/y_mv.bin", format="binary")
